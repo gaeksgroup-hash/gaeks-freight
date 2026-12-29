@@ -42,6 +42,12 @@ try {
   assert.equal(stored.services[0].picGroupId, 'air');
   assert.equal(stored.services[0].status, 'draft');
   assert.ok(!(await (await fetch(base + '/api/sync.php')).json()).services.some((service) => service.id === stored.services[0].id));
+  await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
+  await page.getByLabel('Tampilkan layanan di website').selectOption('published');
+  await page.getByRole('button', { name: 'Simpan ke server' }).click();
+  await page.waitForTimeout(350);
+  const serviceHtml = await (await fetch(`${base}/api/service.php?slug=${stored.services[0].id}`)).text();
+  assert.match(serviceHtml, /mailto:aksa@gaeks\.com/);
 
   await page.getByRole('navigation', { name: 'Modul operator' }).getByRole('button', { name: 'CMS Berita' }).click();
   await page.getByRole('button', { name: 'Tulis berita' }).click();

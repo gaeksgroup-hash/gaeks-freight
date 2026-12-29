@@ -61,6 +61,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($section === 'articles') {
+        foreach ($sectionPayload as &$article) {
+            if (is_array($article) && isset($article['content']) && is_string($article['content'])) {
+                $article['content'] = gaeks_article_is_html($article['content']) ? gaeks_article_html($article['content']) : $article['content'];
+            }
+        }
+        unset($article);
         $currentById = [];
         foreach (($current['articles'] ?? []) as $article) {
             if (is_array($article) && isset($article['id'])) {
@@ -85,14 +91,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 gaeks_json(['message' => 'PIC layanan tidak ditemukan di Brand & Kontak.'], 422);
             }
         }
-    }
-    if ($section === 'articles') {
-        foreach ($sectionPayload as &$article) {
-            if (is_array($article) && isset($article['content']) && is_string($article['content'])) {
-                $article['content'] = gaeks_article_is_html($article['content']) ? gaeks_article_html($article['content']) : $article['content'];
-            }
-        }
-        unset($article);
     }
     $current[$section] = $sectionPayload;
     unset($current['subscribers']);

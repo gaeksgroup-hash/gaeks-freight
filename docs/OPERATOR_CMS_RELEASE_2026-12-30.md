@@ -9,7 +9,7 @@
 
 ## Audit integrasi
 
-Sebelum perubahan, checkout `develop` dan `main` lokal berada di `d2d6689`. Fetch menemukan `origin/main` lebih baru (`af0a073` dan `1fbc4a7`) dengan pembaruan Vite serta header/kompresi `.htaccess`. Perubahan tersebut harus ikut dalam riwayat sebelum promosi produksi. Data CMS privat tetap server authoritative; tes hanya menulis ke demo localhost dan memulihkan data.
+Sebelum perubahan, checkout `develop` dan `main` lokal berada di `d2d6689`. Fetch menemukan `origin/main` lebih baru (`af0a073` dan `1fbc4a7`) dengan pembaruan Vite serta header/kompresi `.htaccess`. Keduanya sudah digabung ke branch kerja sebelum verifikasi akhir. Data CMS privat tetap server authoritative; tes hanya menulis ke demo localhost dan memulihkan data.
 
 ## Verifikasi lokal
 
@@ -18,7 +18,8 @@ Sebelum perubahan, checkout `develop` dan `main` lokal berada di `d2d6689`. Fetc
 - `npm run php:lint`: PASS, 21 berkas PHP.
 - `npm run seo:check`: PASS, 9 layanan ID/EN, 22 artikel, Operator noindex.
 - `npm run test:cms`: PASS. Auth/CSRF, routing kontak, 40 kombinasi rute/viewport, axe, keyboard, dan reduced motion.
-- `npm run test:operator-editor`: PASS. PIC dan status layanan, draf tidak tampil di API publik, tempel HTML berbahaya disaring, tabel dan dua gambar terunggah, serta isi berita tampil di HTML server dan React. Data dan dua aset uji dipulihkan/dihapus setelah tes.
+- `npm run test:operator-editor`: PASS. PIC dan status layanan, draf tidak tampil di API publik, kontak PIC tampil pada HTML layanan setelah diterbitkan, tempel HTML berbahaya disaring, tabel dan dua gambar terunggah, serta isi berita tampil di HTML server dan React. Data dan dua aset uji dipulihkan/dihapus setelah tes.
+- `npm audit --omit=dev --audit-level=high`: PASS, 0 kerentanan setelah DOMPurify dinaikkan ke 3.5.2. Dependensi Vite 8.4.5 dari pekerjaan produksi lain juga ikut dalam verifikasi.
 - Rute yang diperiksa langsung: `/operator/`, `/berita/{slug}/`; tes CMS juga mencakup `/berita/`, `/layanan/`, detail layanan, kontak, kalkulator, dan rute lain dalam suite. Lebar 375/768/1024/1440 diuji untuk editor tanpa overflow; 375/1440 untuk berita berformat. Screenshot `test-results/operator-editor-375.png`, `operator-editor-1440.png`, `operator-news-375.png`, dan `operator-news-1440.png` ditinjau visual. Screenshot 768/1024 dihasilkan dan diperiksa oleh assertion overflow, belum ditinjau visual manual.
 - Kontrol yang dicoba: pilih PIC, pilih status, simpan layanan, buat artikel, toolbar tabel, tempel teks berformat, unggah dua gambar, simpan dan buka berita. Pemeriksaan keyboard pada suite CMS utama lolos; navigasi keyboard seluruh tombol toolbar belum diuji satu per satu. Tidak ada exception JavaScript pada alur editor yang diuji.
 

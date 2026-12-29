@@ -38,12 +38,17 @@ function gaeks_article_html(string $value): string {
                     if ($safe) { $child->setAttribute('style', implode(';', $safe)); $keep = true; }
                 } elseif ($tag === 'img' && $name === 'src') $keep = preg_match('~^(https://|/uploads/)~i', $value) === 1;
                 elseif ($tag === 'img' && $name === 'alt') $keep = true;
+                elseif ($tag === 'img' && in_array($name, ['width','height'], true)) $keep = preg_match('/^[1-9][0-9]{0,3}$/', $value) === 1 && (int)$value <= 4000;
                 elseif ($tag === 'a' && $name === 'href') $keep = preg_match('~^(https://|mailto:|/)~i', $value) === 1;
                 elseif (in_array($tag, ['td','th'], true) && in_array($name, ['colspan','rowspan'], true)) $keep = preg_match('/^[1-9][0-9]?$/', $value) === 1;
                 if (!$keep) $child->removeAttributeNode($attr);
             }
             if ($tag === 'img' && !$child->hasAttribute('src')) { $node->removeChild($child); continue; }
-            if ($tag === 'img') { $child->setAttribute('loading', 'lazy'); $child->setAttribute('decoding', 'async'); }
+            if ($tag === 'img') {
+                if (!$child->hasAttribute('width')) $child->setAttribute('width', '1200');
+                if (!$child->hasAttribute('height')) $child->setAttribute('height', '800');
+                $child->setAttribute('loading', 'lazy'); $child->setAttribute('decoding', 'async');
+            }
             if ($tag === 'a' && str_starts_with($child->getAttribute('href'), 'https://')) { $child->setAttribute('target', '_blank'); $child->setAttribute('rel', 'noopener noreferrer'); }
             $clean($child);
         }

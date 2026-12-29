@@ -16,7 +16,9 @@ export function ArticleEditor({ value, onChange, onUpload }: { value: string; on
       for (const file of Array.from(files)) {
         if (!file.type.startsWith('image/')) continue;
         const url = await onUpload(file);
-        insertHtml(`<figure><img src="${url}" alt=""><figcaption>Keterangan gambar</figcaption></figure><p><br></p>`);
+        let width = 1200; let height = 800;
+        try { const bitmap = await createImageBitmap(file); width = bitmap.width; height = bitmap.height; bitmap.close(); } catch {}
+        insertHtml(`<figure><img src="${url}" alt="" width="${width}" height="${height}"><figcaption>Keterangan gambar</figcaption></figure><p><br></p>`);
       }
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Unggah gambar gagal.'); }
     finally { setUploading(false); }

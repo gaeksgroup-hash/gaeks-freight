@@ -27,7 +27,13 @@ export function sanitizeArticleHtml(content: string): string {
     if (el.tagName === 'IMG') {
       const src = el.getAttribute('src') || '';
       if (!/^(https:\/\/|\/uploads\/)/i.test(src)) el.remove();
-      else { el.setAttribute('loading', 'lazy'); el.setAttribute('decoding', 'async'); }
+      else {
+        for (const [attribute, fallback] of [['width', '1200'], ['height', '800']] as const) {
+          const number = Number(el.getAttribute(attribute));
+          el.setAttribute(attribute, Number.isInteger(number) && number > 0 && number <= 4000 ? String(number) : fallback);
+        }
+        el.setAttribute('loading', 'lazy'); el.setAttribute('decoding', 'async');
+      }
     }
     if (el.tagName === 'A') {
       const href = el.getAttribute('href') || '';
