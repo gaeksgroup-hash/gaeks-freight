@@ -14,6 +14,7 @@ export interface PortEntry {
 }
 
 export interface ServiceDetail {
+  picName?: string;
   picGroupId?: string;
   status?: 'draft' | 'published';
   seoTitle?: string;

@@ -207,6 +207,10 @@ export function ServiceEditorialEditor({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className={labelClass}>
+          Nama PIC internal layanan
+          <input className={field} maxLength={120} value={s.picName || ''} placeholder="Nama penanggung jawab" onChange={(e) => set('picName', e.target.value)} />
+        </label>
+        <label className={labelClass}>
           Tampilkan layanan di website
           <select className={field} value={s.status || 'published'} onChange={(e) => set('status', e.target.value)}>
             <option value="draft">Tidak tampil (draf)</option>
@@ -215,7 +219,7 @@ export function ServiceEditorialEditor({
         </label>
 
         <label className={labelClass}>
-          PIC layanan / tim tujuan
+          Tim kontak layanan
           <select className={field} value={s.picGroupId || activeGroup?.id || ''} onChange={(e) => set('picGroupId', e.target.value)}>
             {groups.map((group) => <option key={group.id} value={group.id}>{group.name} · {group.whatsappDisplay}</option>)}
           </select>

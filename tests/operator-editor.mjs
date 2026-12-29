@@ -32,7 +32,9 @@ try {
   await page.getByRole('button', { name: 'Masuk ke ruang kerja' }).click();
   await page.getByRole('navigation', { name: 'Modul operator' }).getByRole('button', { name: 'Layanan', exact: true }).click();
   await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
-  const pic = page.getByLabel('PIC layanan / tim tujuan');
+  const picName = page.getByLabel('Nama PIC internal layanan');
+  await picName.fill('PIC Uji Lokal');
+  const pic = page.getByLabel('Tim kontak layanan');
   assert.ok(await pic.count());
   await pic.selectOption('air');
   await page.getByLabel('Tampilkan layanan di website').selectOption('draft');
@@ -40,14 +42,17 @@ try {
   await page.waitForTimeout(350);
   let stored = JSON.parse(await readFile(contentPath, 'utf8'));
   assert.equal(stored.services[0].picGroupId, 'air');
+  assert.equal(stored.services[0].picName, 'PIC Uji Lokal');
   assert.equal(stored.services[0].status, 'draft');
-  assert.ok(!(await (await fetch(base + '/api/sync.php')).json()).services.some((service) => service.id === stored.services[0].id));
+  const publicDraftContent = await (await fetch(base + '/api/sync.php')).json();
+  assert.ok(!publicDraftContent.services.some((service) => service.id === stored.services[0].id));
   await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
   await page.getByLabel('Tampilkan layanan di website').selectOption('published');
   await page.getByRole('button', { name: 'Simpan ke server' }).click();
   await page.waitForTimeout(350);
   const serviceHtml = await (await fetch(`${base}/api/service.php?slug=${stored.services[0].id}`)).text();
   assert.match(serviceHtml, /mailto:aksa@gaeks\.com/);
+  assert.ok(!(await (await fetch(base + '/api/sync.php')).json()).services.some((service) => service.picName));
 
   await page.getByRole('navigation', { name: 'Modul operator' }).getByRole('button', { name: 'CMS Berita' }).click();
   await page.getByRole('button', { name: 'Tulis berita' }).click();
