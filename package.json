@@ -19,10 +19,12 @@
     "php:lint": "node scripts/lint-php.mjs",
     "seo:check": "node scripts/verify-seo.mjs",
     "test:cms": "node tests/cms-workflow.mjs",
+    "test:operator-editor": "node tests/operator-editor.mjs",
     "build": "tsc && vite build && node scripts/generate-seo.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
+    "dompurify": "3.2.6",
     "lucide-react": "^0.344.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",

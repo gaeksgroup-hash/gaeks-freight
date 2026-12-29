@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/_article_html.php';
 
 require_once __DIR__ . '/_bootstrap.php';
 

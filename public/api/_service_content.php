@@ -265,6 +265,9 @@ function gaeks_service_slug(string $id): string {
 }
 function gaeks_service_contact(array $content, string $id): array {
     $groups=$content['branding']['contactGroups'] ?? [];
+    foreach($content['services'] ?? [] as $service) if (($service['id'] ?? '') === $id && !empty($service['picGroupId'])) {
+        foreach($groups as $group) if (($group['id'] ?? '') === $service['picGroupId']) return $group;
+    }
     foreach($groups as $group) if(in_array($id,$group['serviceIds']??[],true)) return $group;
     foreach($groups as $group) if($group['id']==='general') return $group;
     return $groups[0] ?? [];
@@ -355,6 +358,7 @@ function gaeks_validate_service_content(string $section, array $payload): void {
     }
     if($section==='services') foreach($payload as $s){
         if(!preg_match('/^[a-z0-9-]+$/',(string)($s['id']??''))||empty($s['title'])||!in_array($s['status']??'published',['draft','published'],true))gaeks_json(['message'=>'Identitas atau status layanan tidak valid.'],422);
+        if (!empty($s['picGroupId']) && !preg_match('/^[a-z0-9-]+$/', (string)$s['picGroupId'])) gaeks_json(['message'=>'PIC layanan tidak valid.'],422);
         if(!empty($s['canonical'])&&!preg_match('~^https://gaeks\.com/layanan/[a-z0-9-]+/$~',$s['canonical']))gaeks_json(['message'=>'Canonical harus URL layanan HTTPS gaeks.com dan diakhiri garis miring.'],422);
         foreach($s['evidence']??[] as $p) if(!empty($p['approved'])&&(empty($p['source'])||empty($p['date'])||empty($p['detail'])))gaeks_json(['message'=>'Bukti terbit membutuhkan sumber, tanggal, dan detail.'],422);
     }

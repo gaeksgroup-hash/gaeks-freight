@@ -59,7 +59,7 @@ export function customerContactTeams(
     const primary = members[0];
     const title = phoneTeamTitle(members, copy);
     const serviceIds = [...new Set(members.flatMap((group) => group.serviceIds))];
-    const matchedServices = services.filter((service) => serviceIds.includes(service.id));
+    const matchedServices = services.filter((service) => service.picGroupId ? members.some((group) => group.id === service.picGroupId) : serviceIds.includes(service.id));
     const serviceNames = matchedServices.map((service) => service.ctaServiceName?.trim() || service.title);
     const isGeneral = members.some((group) => group.id === 'general');
     const description = isGeneral

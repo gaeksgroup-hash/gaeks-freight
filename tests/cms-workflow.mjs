@@ -393,7 +393,7 @@ try {
   await page.getByRole('button', { name: 'Masuk ke ruang kerja', exact: true }).click();
   await page.getByRole('navigation', { name: 'Modul operator' }).getByRole('button', { name: 'Brand & Kontak', exact: true }).click();
   await page.getByLabel('URL Favicon', { exact: true }).fill('/uploads/custom-favicon-live.webp');
-  await page.getByLabel('Email tim', { exact: true }).nth(3).fill('udara-uji@example.com');
+  await page.getByText('Kelompok: air', { exact: true }).locator('..').locator('..').getByLabel('Email tim', { exact: true }).fill('udara-uji@example.com');
   await page.getByRole('button', { name: 'Simpan ke server', exact: true }).click();
   await page.waitForTimeout(700);
   await page.getByRole('navigation', { name: 'Modul operator' }).getByRole('button', { name: 'Layanan', exact: true }).click();

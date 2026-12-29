@@ -91,6 +91,11 @@ export function measureContactClick(channel: 'whatsapp' | 'email', service: Quot
 export function resolveContact(service = currentQuoteService()): ContactGroup {
   const groups = getStoredBranding().contactGroups || [];
   const id = normalizeServiceId(service);
+  const selected = getStoredServices(true).find((item) => item.id === id)?.picGroupId;
+  if (selected) {
+    const pic = groups.find((group) => group.id === selected);
+    if (pic) return pic;
+  }
   return groups.find((group) => group.serviceIds.includes(id)) || groups.find((group) => group.id === 'general') || groups[0];
 }
 

@@ -56,7 +56,7 @@ export function PhoneContactsPage() {
           {teams.map(({ number, members }, index) => {
             const first = members[0];
             const ids = [...new Set(members.flatMap((group) => group.serviceIds))];
-            const scope = services.filter((service) => ids.includes(service.id));
+            const scope = services.filter((service) => service.picGroupId ? members.some((group) => group.id === service.picGroupId) : ids.includes(service.id));
             const emails = [...new Set(members.map((group) => group.email))];
             const title = phoneTeamTitle(members, copy);
             const message = `${copy.phoneMessage} ${title}.`;

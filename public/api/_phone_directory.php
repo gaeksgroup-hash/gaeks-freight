@@ -19,7 +19,7 @@ foreach($teams as $number=>$members){
     elseif(count($members)>1&&!array_diff($memberIds,['fcl','ppjk','undername']))$teamTitle=$copy['phoneTradeTeam'];
     $waText=$copy['phoneMessage'].' '.$teamTitle.'.';
     $body.='<article class="phone-team phone-team-card"><div class="phone-team-scope"><span class="phone-team-badge">0'.$teamIdx.' / 0'.$totalTeams.'</span><h2>'.$e($teamTitle).'</h2>'.(in_array('general',$memberIds,true)?'<p class="phone-team-note">'.$e($copy['phoneGeneralNote']).'</p>':'').'<ul class="phone-scope-checklist">';
-    foreach($content['services'] as $s)if(in_array($s['id'],$ids,true))$body.='<li>'.$e($s['title']).'</li>';
+    foreach($content['services'] as $s)if(!empty($s['picGroupId']) ? in_array($s['picGroupId'],$memberIds,true) : in_array($s['id'],$ids,true))$body.='<li>'.$e($s['title']).'</li>';
     $body.='</ul></div><div class="phone-team-actions phone-team-card-footer"><a class="phone-number" href="tel:+'.$e($number).'">'.$e($first['whatsappDisplay']).'</a><div class="phone-action-pair"><a class="phone-whatsapp" href="https://wa.me/'.$e($number).'?text='.rawurlencode($waText).'" aria-label="'.$e($copy['phoneWhatsapp'].': '.$teamTitle).'">'.$e($copy['phoneWhatsapp']).'</a><a class="phone-call" href="tel:+'.$e($number).'" aria-label="'.$e($copy['phoneCall'].': '.$teamTitle).'">'.$e($copy['phoneCall']).'</a></div>';
     foreach(array_unique(array_column($members,'email')) as $email)$body.='<a class="phone-team-email" href="mailto:'.$e($email).'?subject='.rawurlencode('Konsultasi '.$teamTitle).'&body='.rawurlencode($waText).'">'.$e($email).'</a>';
     $body.='</div></article>';

@@ -9,6 +9,7 @@ import { localizeArticle } from '../utils/localizeContent';
 import { articlePath, articleSlug } from '../utils/articleRoutes';
 import { isPublishedArticle } from '../utils/serviceContent';
 import { subscribeToNewsletter } from '../services/newsletterApi';
+import { isArticleHtml, sanitizeArticleHtml } from '../utils/articleHtml';
 
 const displayDate = (value: string, language: Language) => {
   const date = new Date(`${value}T12:00:00`);
@@ -27,7 +28,7 @@ const useFallbackImage = (event: React.SyntheticEvent<HTMLImageElement>, article
 
 const localized = (article: ArticleItem, language: Language) => localizeArticle(article, language);
 
-const ArticleBody: React.FC<{ content: string }> = ({ content }) => <div className="news-prose">
+const ArticleBody: React.FC<{ content: string }> = ({ content }) => isArticleHtml(content) ? <div className="news-prose" dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(content) }} /> : <div className="news-prose">
   {content.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => {
     const lines = paragraph.split('\n').filter(Boolean);
     if (lines.every((line) => /^\d+\.\s/.test(line))) return <ol key={index}>{lines.map((line) => <li key={line}>{line.replace(/^\d+\.\s*/, '')}</li>)}</ol>;

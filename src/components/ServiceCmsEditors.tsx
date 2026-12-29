@@ -198,7 +198,7 @@ export function ServiceEditorialEditor({
 }) {
   const set = (key: string, value: unknown) => onChange({ ...s, [key]: value });
   const groups = getStoredBranding().contactGroups || [];
-  const activeGroup = groups.find((g) => g.serviceIds.includes(s.id)) || groups.find((g) => g.id === 'general') || groups[0];
+  const activeGroup = groups.find((g) => g.id === s.picGroupId) || groups.find((g) => g.serviceIds.includes(s.id)) || groups.find((g) => g.id === 'general') || groups[0];
   const serviceName = s.ctaServiceName?.trim() || s.title || 'Layanan';
 
   return (
@@ -207,10 +207,17 @@ export function ServiceEditorialEditor({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className={labelClass}>
-          Status
+          Tampilkan layanan di website
           <select className={field} value={s.status || 'published'} onChange={(e) => set('status', e.target.value)}>
-            <option value="draft">Draf</option>
-            <option value="published">Terbit</option>
+            <option value="draft">Tidak tampil (draf)</option>
+            <option value="published">Tampil (terbit)</option>
+          </select>
+        </label>
+
+        <label className={labelClass}>
+          PIC layanan / tim tujuan
+          <select className={field} value={s.picGroupId || activeGroup?.id || ''} onChange={(e) => set('picGroupId', e.target.value)}>
+            {groups.map((group) => <option key={group.id} value={group.id}>{group.name} · {group.whatsappDisplay}</option>)}
           </select>
         </label>
 

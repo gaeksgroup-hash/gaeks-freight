@@ -24,7 +24,7 @@ if (preview && !existsSync(join(project, 'dist', 'index.html'))) {
 
 const phpDir = dirname(php);
 const phpOptions = process.platform === 'win32' && php === bundledPhp
-  ? ['-d', `extension_dir=${join(phpDir, 'ext')}`, '-d', 'extension=gd']
+  ? ['-d', `extension_dir=${join(phpDir, 'ext')}`, '-d', 'extension=gd', '-d', 'extension=fileinfo']
   : [];
 const backendPort = preview ? Number(process.env.GAEKS_PREVIEW_PORT || 4173) : Number(process.env.GAEKS_API_PORT || 8001);
 const docroot = join(project, preview ? 'dist' : 'public');

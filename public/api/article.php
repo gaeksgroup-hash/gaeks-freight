@@ -106,9 +106,7 @@ $body = '<main style="max-width:960px;margin:0 auto;padding:8rem 1.5rem 4rem;col
     . '<nav aria-label="Breadcrumb" style="font-size:.875rem;margin-bottom:1rem"><a href="/">Beranda</a> / <a href="/berita/">Berita</a> / <span>' . $escape($article['category'] ?? 'Artikel') . '</span></nav>'
     . '<p>' . $escape($article['category'] ?? 'Berita') . ' · ' . $escape($article['publishedDate'] ?? '') . '</p>'
     . '<h1>' . $escape($title) . '</h1><p>' . $escape($description) . '</p>';
-foreach (preg_split('/\n\s*\n/', (string) ($article['content'] ?? '')) as $paragraph) {
-    if (trim($paragraph) !== '') $body .= '<p style="line-height:1.8">' . nl2br($escape($paragraph)) . '</p>';
-}
+$body .= '<div class="news-prose">' . gaeks_article_html((string) ($article['content'] ?? '')) . '</div>';
 $body .= '<p><a href="/berita/">Lihat semua berita</a> · <a href="/layanan/">Lihat semua layanan GAEKS Freight</a></p></main>';
 $template = preg_replace_callback('/<div id="root">.*?<\/div>/s', static fn(): string => '<div id="root">' . $body . '</div>', $template, 1);
 header('Content-Type: text/html; charset=UTF-8');
